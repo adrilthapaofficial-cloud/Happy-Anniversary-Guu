@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>adril-ritika-5y.kicad_pro</title>
+<meta name="claude:search" content="A 5th anniversary website for two electrical engineers, Adril and Ritika, designed like the KiCad EDA editor. Tabs open a derivation proving Adril + Ritika = infinity, a schematic circuit card, a PCB love letter with five LEDs and layer toggles, a joke datasheet and a lab report.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f4ef;--panel:#fffffc;--bar:#e6e5dd;--ink:#1d2428;--mute:#5a6569;--line:#cfcdc2;--wire:#008400;--part:#840000;--fill:#ffffc2;--lbl:#006464;--acc:#0b6bcb;--grid:#d4d2c6;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101316;--panel:#171b1f;--bar:#22272c;--ink:#e3e6e8;--mute:#8f99a0;--line:#2f353b;--wire:#4ac04a;--part:#ff6f6f;--fill:#26241a;--lbl:#4ec9c9;--acc:#5aa2ff;--grid:#262c31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101316;--panel:#171b1f;--bar:#22272c;--ink:#e3e6e8;--mute:#8f99a0;--line:#2f353b;--wire:#4ac04a;--part:#ff6f6f;--fill:#26241a;--lbl:#4ec9c9;--acc:#5aa2ff;--grid:#262c31;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 1rem/1.55 "IBM Plex Sans",system-ui,sans-serif}
+.app{display:flex;flex-direction:column;height:100%}
+.m{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;color:var(--mute)}
+.top,.stat{background:var(--bar);padding:.45rem 1rem;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}
+.top{border-bottom:1px solid var(--line)}.stat{border-top:1px solid var(--line)}
+.tabs{display:flex;overflow-x:auto;background:var(--bar);border-bottom:1px solid var(--line)}
+.tab{flex:none;background:none;border:0;border-right:1px solid var(--line);border-top:3px solid transparent;color:var(--mute);font:500 .95rem "IBM Plex Sans",sans-serif;padding:.6rem 1rem;min-height:44px;cursor:pointer;text-align:left}
+.tab small{display:block;font:400 .7rem "IBM Plex Mono",monospace}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink);border-top-color:var(--acc)}
+.tab:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.canvas{flex:1;overflow:auto;background-image:radial-gradient(var(--grid) 1px,transparent 1px);background-size:20px 20px;padding:1.5rem 1rem}
+.sheet{max-width:760px;margin:0 auto;background:var(--panel);border:2px solid var(--part);padding:1.5rem 1.25rem}
+[hidden]{display:none!important}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.05;margin:.4rem 0 .5rem;font-weight:700}
+h2{font-size:1.5rem;margin:0 0 .5rem;line-height:1.2}
+.proof ol{list-style:none;counter-reset:s;padding:0;margin:1rem 0 0}
+.proof li{counter-increment:s;padding:.8rem 0 .8rem 2.2rem;border-bottom:1px solid var(--line);position:relative}
+.proof li::before{content:counter(s);position:absolute;left:0;top:.85rem;font:500 .85rem "IBM Plex Mono",monospace;color:var(--lbl)}
+.eqn{font:500 1rem "IBM Plex Mono",monospace;color:var(--lbl);margin-top:.35rem;overflow-x:auto;white-space:nowrap}
+.qed{font-size:1.4rem;font-weight:700;margin:1.2rem 0 .3rem}
+.tb{display:grid;grid-template-columns:auto 1fr;gap:0 .8rem;margin:1.5rem 0 0 auto;width:min(100%,300px);border:2px solid var(--part);padding:.5rem .7rem;font:400 .8rem "IBM Plex Mono",monospace}
+.tb b{color:var(--mute);font-weight:400}
+svg{width:100%;height:auto;display:block}
+.w{stroke:var(--wire);fill:none;stroke-width:2}
+.p{stroke:var(--part);fill:var(--fill);stroke-width:2}
+.jd{fill:var(--wire)}
+.lb{fill:var(--lbl);font:500 11px "IBM Plex Mono",monospace}
+.erc{margin:1rem 0 0;padding:.6rem .8rem;border-left:4px solid var(--wire);background:var(--bar)}
+.pcb{background:#0d0f12;border:1px solid #2f353b;border-radius:4px;padding:.6rem}
+.pcb .cu{stroke:#c83434;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pcb .pad{fill:#c83434}
+.pcb .sil{fill:#f2eda1;font:500 7px "IBM Plex Mono",monospace}
+.pcb .big{font-size:15px;font-weight:500}
+.pcb .ring{stroke:#f2eda1;fill:none;stroke-width:1.2}
+.pcb .edge{stroke:#d0d2cd;fill:none;stroke-width:1.5}
+.pcb .led{fill:#4a1512;stroke:#c83434;stroke-width:2;transition:fill .25s}
+.pcb .led.on{fill:#ff4b3e;filter:drop-shadow(0 0 5px #ff4b3e)}
+.layers{display:flex;gap:1.2rem;flex-wrap:wrap;margin:.8rem 0}
+.layers label{display:flex;align-items:center;gap:.4rem;font-size:.9rem;min-height:32px}
+.layers input{width:18px;height:18px;accent-color:var(--acc)}
+.sw{width:11px;height:11px;display:inline-block;border-radius:2px}
+.btn{font:500 1rem "IBM Plex Sans",sans-serif;background:var(--acc);color:#fff;border:0;border-radius:4px;padding:.7rem 1.3rem;min-height:44px;cursor:pointer}
+.row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.wrap{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:460px}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line);font-size:.95rem;vertical-align:top}
+th{background:var(--bar);font:500 .8rem "IBM Plex Mono",monospace;color:var(--mute)}
+td:nth-child(3){font-family:"IBM Plex Mono",monospace;color:var(--lbl);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+dl{margin:0;border-left:3px solid var(--wire);padding-left:1rem}
+dt{font-weight:700;margin-top:1rem}dt:first-child{margin-top:0}
+dd{margin:.15rem 0 0}
+.sign{font-size:1.2rem;margin-top:1.5rem}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><span class="m">adril-ritika-5y.kicad_pro</span><span class="m">Rev 5.0 &middot; 23 December 2026</span></div>
+<div class="tabs" role="tablist" aria-label="Project files">
+<button class="tab" role="tab" id="t-derivation" data-t="derivation" aria-controls="derivation">Derivation<small>proof.kicad_sim</small></button>
+<button class="tab" role="tab" id="t-schematic" data-t="schematic" aria-controls="schematic">Schematic<small>us.kicad_sch</small></button>
+<button class="tab" role="tab" id="t-pcb" data-t="pcb" aria-controls="pcb">PCB love letter<small>us.kicad_pcb</small></button>
+<button class="tab" role="tab" id="t-datasheet" data-t="datasheet" aria-controls="datasheet">Datasheet<small>ritika-5y.pdf</small></button>
+<button class="tab" role="tab" id="t-report" data-t="report" aria-controls="report">Lab report<small>report.md</small></button>
+</div>
+<div class="canvas" id="cv">
+
+<div class="sheet proof" role="tabpanel" id="derivation" aria-labelledby="t-derivation">
+<p class="m" style="margin:0">Technical note for Ritika Shah, from Adril Thapa</p>
+<h1>Adril + Ritika = &infin;</h1>
+<p>Theorem: the closed-loop gain of Adril and Ritika is unbounded.</p>
+<ol>
+<li>Model Adril as an amplifier with forward gain <var>A</var>. Ritika feeds back a fraction <var>&beta;</var> of the output.<div class="eqn">V<sub>out</sub> = A (V<sub>in</sub> + &beta;V<sub>out</sub>)</div></li>
+<li>Collect the V<sub>out</sub> terms.<div class="eqn">V<sub>out</sub> (1 &minus; A&beta;) = A V<sub>in</sub></div></li>
+<li>Solve for the closed-loop gain.<div class="eqn">G = V<sub>out</sub> / V<sub>in</sub> = A / (1 &minus; A&beta;)</div></li>
+<li>Measured over 1,826 days: the loop is in phase and never decays. By the Barkhausen criterion, the loop gain is exactly one.<div class="eqn">A&beta; = 1</div></li>
+<li>Substitute.<div class="eqn">G = A / (1 &minus; 1) = A / 0</div></li>
+<li>Take the limit as the loop gain approaches one.<div class="eqn">lim G = &infin;</div></li>
+</ol>
+<p class="qed">Therefore Adril + Ritika = &infin;. &#8718;</p>
+<p class="m">Remark: without feedback (&beta; = 0) the gain is just A, which is finite and lonely.</p>
+<div class="tb" data-t="Adril + Ritika = infinity"></div>
+</div>
+
+<div class="sheet" role="tabpanel" id="schematic" aria-labelledby="t-schematic" hidden>
+<h2>Circuit diagram card</h2>
+<p>The same proof, drawn as a schematic. Ritika is the source, Adril is the load.</p>
+<svg viewBox="0 0 320 190" role="img" aria-label="Schematic: V1 Ritika feeds U1 Adril through R1 patience, returning to ground">
+<path class="w" d="M40 80V40H110M170 40H280V80M280 120V150H40V120"/>
+<circle class="jd" cx="160" cy="150" r="3"/>
+<g class="p"><circle cx="40" cy="100" r="20"/><path d="M33 100h14M40 93v14"/><path d="M110 40l6-12 8 24 8-24 8 24 8-24 6 12" style="fill:none"/><rect x="262" y="80" width="36" height="40"/><path d="M160 150v10M145 160h30M151 166h18M157 172h6" style="fill:none"/></g>
+<text class="lb" x="68" y="96">V1</text><text class="lb" x="68" y="110">Ritika 5V DC</text>
+<text class="lb" x="110" y="18">R1 patience</text>
+<text class="lb" x="254" y="98" text-anchor="end">U1</text><text class="lb" x="254" y="112" text-anchor="end">Adril</text>
+<text class="lb" x="182" y="176">GND home</text>
+</svg>
+<p class="erc m">ERC: 0 errors, 0 warnings. No short circuits detected in 1,826 days.</p>
+<div class="tb" data-t="Our circuit"></div>
+</div>
+
+<div class="sheet" role="tabpanel" id="pcb" aria-labelledby="t-pcb" hidden>
+<h2>Custom PCB love letter</h2>
+<p>Rev 5.0 of us, routed by hand. Switch it on and each LED lights up for one year.</p>
+<div class="pcb">
+<svg viewBox="0 0 320 200" role="img" aria-label="Circuit board with five LEDs, one for each year together">
+<g id="L-edge"><rect class="edge" x="8" y="8" width="304" height="184" rx="10"/><circle class="edge" cx="22" cy="22" r="4"/><circle class="edge" cx="298" cy="22" r="4"/><circle class="edge" cx="22" cy="178" r="4"/><circle class="edge" cx="298" cy="178" r="4"/></g>
+<g id="L-cu"><path class="cu" d="M60 86V60H260M110 86V60M160 86V60M210 86V60M260 86V60M60 104V135H240V152M110 104V135M160 104V135M210 104V135M260 104V135M50 149V135"/>
+<circle class="pad" cx="50" cy="165" r="15"/><rect class="pad" x="232" y="152" width="16" height="12"/><rect class="pad" x="256" y="152" width="16" height="12"/></g>
+<g id="L-sil"><text class="sil big" x="160" y="34" text-anchor="middle">ADRIL + RITIKA</text><text class="sil" x="160" y="46" text-anchor="middle">5 YEARS  REV 5.0</text>
+<text class="sil" x="74" y="123">D1 2022</text><text class="sil" x="124" y="123">D2 2023</text><text class="sil" x="174" y="123">D3 2024</text><text class="sil" x="224" y="123">D4 2025</text><text class="sil" x="274" y="123">D5 2026</text>
+<text class="sil" x="74" y="172">BT1 CR2032</text><text class="sil" x="236" y="184" text-anchor="start">SW1</text></g>
+<g id="L-led"><circle class="led" cx="60" cy="95" r="9"/><circle class="led" cx="110" cy="95" r="9"/><circle class="led" cx="160" cy="95" r="9"/><circle class="led" cx="210" cy="95" r="9"/><circle class="led" cx="260" cy="95" r="9"/></g>
+</svg>
+</div>
+<div class="layers" role="group" aria-label="Layers">
+<label><input type="checkbox" data-l="L-cu" checked><span class="sw" style="background:#c83434"></span>F.Cu</label>
+<label><input type="checkbox" data-l="L-sil" checked><span class="sw" style="background:#f2eda1"></span>F.Silkscreen</label>
+<label><input type="checkbox" data-l="L-edge" checked><span class="sw" style="background:#d0d2cd"></span>Edge.Cuts</label>
+</div>
+<div class="row"><button class="btn" id="pwr" aria-pressed="false">Switch on</button></div>
+<p id="msg" aria-live="polite" style="min-height:3em">Press the switch. Each LED is one year of us.</p>
+<div class="tb" data-t="PCB love letter"></div>
+</div>
+
+<div class="sheet" role="tabpanel" id="datasheet" aria-labelledby="t-datasheet" hidden>
+<h2>Datasheet: RITIKA-5Y</h2>
+<p>Specifications measured under normal operating conditions, which is any day she is awake.</p>
+<div class="wrap"><table>
+<thead><tr><th>Parameter</th><th>Condition</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Supply voltage</td><td>On a good day</td><td>Always</td></tr>
+<tr><td>Operating temperature</td><td>Any weather</td><td>Warm</td></tr>
+<tr><td>Patience</td><td>Per Adril, max rating</td><td>Unlimited</td></tr>
+<tr><td>Signal to noise</td><td>Talking about circuits</td><td>&infin;</td></tr>
+<tr><td>Response time</td><td>When I need her</td><td>&lt; 1 ms</td></tr>
+<tr><td>Mean time between faults</td><td>Since 2021</td><td>Not reached</td></tr>
+<tr><td>Warranty</td><td>Forever</td><td>No returns</td></tr>
+</tbody></table></div>
+<p class="m">Absolute maximum rating: do not leave her unsupervised near a soldering iron and a good idea.</p>
+<div class="tb" data-t="RITIKA-5Y"></div>
+</div>
+
+<div class="sheet" role="tabpanel" id="report" aria-labelledby="t-report" hidden>
+<h2>Lab report: five years of Adril + Ritika</h2>
+<dl>
+<dt>Aim</dt><dd>To find out whether two electrical engineers can survive each other for five years.</dd>
+<dt>Apparatus</dt><dd>One Adril, one Ritika, a lot of late-night calls, and shared notes from too many exams.</dd>
+<dt>Observation</dt><dd>Every time the load increased, the supply held steady. Every time the supply dipped, the load was there to help.</dd>
+<dt>Result</dt><dd>Efficiency: 100%. Losses: none found, even after repeated measurement.</dd>
+<dt>Conclusion</dt><dd>The experiment is a success. I request permission to repeat it for the rest of my life.</dd>
+</dl>
+<p class="sign">Happy anniversary, Ritika. Thank you for five years of being my power source, my ground, and my favourite person to debug life with.<br><br>Forever yours,<br>Adril</p>
+<div class="tb" data-t="Lab report"></div>
+</div>
+
+</div>
+<div class="stat"><span class="m" id="xy">X 0.00 Y 0.00 mm</span><span class="m">Grid 1.27 mm</span><span class="m" id="days"></span></div>
+</div>
+<script>
+(function(){
+var ids=["derivation","schematic","pcb","datasheet","report"];
+var tabs=[].slice.call(document.querySelectorAll(".tab"));
+function show(id,push){
+if(ids.indexOf(id)<0)id="derivation";
+tabs.forEach(function(t){var s=t.dataset.t===id;t.setAttribute("aria-selected",s);t.tabIndex=s?0:-1;document.getElementById(t.dataset.t).hidden=!s});
+document.getElementById("cv").scrollTop=0;
+if(push&&location.hash!=="#"+id)location.hash=id}
+tabs.forEach(function(t,i){
+t.addEventListener("click",function(){show(t.dataset.t,true)});
+t.addEventListener("keydown",function(e){
+var n=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:e.key==="Home"?0:e.key==="End"?tabs.length-1:-1;
+if(n<0)return;e.preventDefault();n=(n+tabs.length)%tabs.length;tabs[n].focus();show(tabs[n].dataset.t,true)})});
+window.addEventListener("hashchange",function(){show(location.hash.slice(1),false)});
+show(location.hash.slice(1),false);
+
+[].forEach.call(document.querySelectorAll(".tb"),function(e){
+e.innerHTML="<b>Title</b><span>"+e.dataset.t+"</span><b>Rev</b><span>5.0</span><b>Date</b><span>2026-12-23</span><b>Drawn</b><span>A. Thapa</span><b>Checked</b><span>R. Shah</span>"});
+
+var xy=document.getElementById("xy"),g=1.27;
+document.getElementById("cv").addEventListener("pointermove",function(e){
+var r=this.getBoundingClientRect();
+var x=(Math.round((e.clientX-r.left)/4/g)*g).toFixed(2),y=(Math.round((e.clientY-r.top)/4/g)*g).toFixed(2);
+xy.textContent="X "+x+" Y "+y+" mm"});
+
+[].forEach.call(document.querySelectorAll("[data-l]"),function(c){
+c.addEventListener("change",function(){document.getElementById(c.dataset.l).style.display=c.checked?"":"none"})});
+
+var notes=["Year 1: we powered up.","Year 2: stable, no noise.","Year 3: still going strong.","Year 4: load increased, supply held.","Year 5: all five LEDs on. Happy anniversary, Ritika."];
+var leds=document.querySelectorAll("#L-led .led"),btn=document.getElementById("pwr"),msg=document.getElementById("msg"),on=false,timers=[];
+function setOn(v){
+on=v;btn.setAttribute("aria-pressed",v);btn.textContent=v?"Switch off":"Switch on";
+timers.forEach(clearTimeout);timers=[];
+[].forEach.call(leds,function(l,i){
+if(v){timers.push(setTimeout(function(){l.classList.add("on");msg.textContent=notes[i]},i*700))}
+else{l.classList.remove("on")}});
+if(!v)msg.textContent="Press the switch. Each LED is one year of us."}
+btn.addEventListener("click",function(){setOn(!on)});
+
+var now=new Date(),day=86400000,t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+var anniv=new Date(2026,11,23),start=new Date(2021,11,23),el=document.getElementById("days");
+if(t<anniv){var n=Math.round((anniv-t)/day);el.textContent=n+(n===1?" day":" days")+" to year 5"}
+else{el.textContent=Math.round((t-start)/day).toLocaleString("en-US")+" days together"}
+})();
+</script>
+</body>
+</html>
